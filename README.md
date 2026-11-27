@@ -7,6 +7,7 @@ pre-trained models. Built around a vibration-sensor fault-diagnosis dataset
 but works on any CSV with a target column and numeric features.
 
 **[Live demo →](#)** _(add your Streamlit Community Cloud URL here once deployed)_
+**[GitHub repo →](https://github.com/jwwildebeast/interactive-ml-trainer)**
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.32-FF4B4B)
@@ -63,7 +64,7 @@ to catch runtime errors that pure unit tests can't see.
 
 ## Project structure
 
-```
+```text
 app.py                      # Home page: upload, column selection, train/test split
 pages/
   1_📊_Explore_Data.py      # ydata-profiling EDA report
