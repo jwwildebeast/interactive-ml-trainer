@@ -14,6 +14,7 @@ from src.preprocessing import (
 )
 from src.sample_data import load_sample_data, SAMPLE_DESCRIPTION
 from src.plotting import class_balance_chart
+from src.profiling import start_profile_generation
 from src.palette import get_palette
 from src.theme import is_dark_mode
 
@@ -48,13 +49,20 @@ with col_sample:
 if use_sample:
     st.session_state.df_raw = load_sample_data()
     st.session_state.prepared = None
+    st.session_state.uploaded_file_signature = None
+    st.session_state.profile_future = start_profile_generation(st.session_state.df_raw)
     st.info(SAMPLE_DESCRIPTION)
 elif uploaded_file is not None:
-    try:
-        st.session_state.df_raw = pd.read_csv(uploaded_file)
-        st.session_state.prepared = None
-    except Exception as e:
-        st.error(f"Couldn't read that file as a CSV: {e}")
+    file_signature = (uploaded_file.name, uploaded_file.size)
+    if st.session_state.get("uploaded_file_signature") != file_signature:
+        try:
+            new_df = pd.read_csv(uploaded_file)
+            st.session_state.df_raw = new_df
+            st.session_state.prepared = None
+            st.session_state.uploaded_file_signature = file_signature
+            st.session_state.profile_future = start_profile_generation(new_df)
+        except Exception as e:
+            st.error(f"Couldn't read that file as a CSV: {e}")
 
 df = st.session_state.df_raw
 

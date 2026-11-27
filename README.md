@@ -7,7 +7,7 @@ dataset (rotating-machinery sensor readings labeled with 10 induced fault
 conditions) to try it out, but works on any CSV with a target column and
 numeric features.
 
-**[Live demo →](#)** _(add your Streamlit Community Cloud URL here once deployed)_
+**[Live demo →](https://p75x4ucd6irncs69hakfmr.streamlit.app/)**
 **[GitHub repo →](https://github.com/jwwildebeast/interactive-ml-trainer)**
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
