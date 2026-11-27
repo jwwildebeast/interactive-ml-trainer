@@ -17,7 +17,7 @@ if rf_result is None or lstm_result is None:
 
 st.plotly_chart(
     model_comparison_chart({"Random Forest": rf_result.metrics, "LSTM": lstm_result.metrics}),
-    use_container_width=True,
+    width="stretch",
 )
 
 col_left, col_right = st.columns(2)

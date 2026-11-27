@@ -39,7 +39,7 @@ with col_upload:
 with col_sample:
     st.write("")
     st.write("")
-    use_sample = st.button("Use the bundled sample dataset instead", use_container_width=True)
+    use_sample = st.button("Use the bundled sample dataset instead", width="stretch")
 
 if use_sample:
     st.session_state.df_raw = load_sample_data()
@@ -60,7 +60,7 @@ if df is None:
 
 st.success(f"Loaded **{len(df):,}** rows and **{len(df.columns)}** columns.")
 with st.expander("Preview the first few rows"):
-    st.dataframe(df.head(20), use_container_width=True)
+    st.dataframe(df.head(20), width="stretch")
 
 st.subheader("2. Choose your columns")
 
@@ -95,7 +95,7 @@ st.caption(f"Target **{target_col}** has **{num_classes}** unique classes.")
 if num_classes >= 2:
     st.plotly_chart(
         class_balance_chart(df[target_col], sorted(df[target_col].dropna().unique(), key=str)),
-        use_container_width=True,
+        width="stretch",
     )
 
 st.subheader("3. Train/test split")

@@ -53,20 +53,20 @@ for col, (name, value) in zip(metric_cols, result.metrics.items()):
 
 col_left, col_right = st.columns(2)
 with col_left:
-    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix), use_container_width=True)
+    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix), width="stretch")
 with col_right:
     st.plotly_chart(
         feature_importance_chart(result.feature_importances, prepared.feature_cols),
-        use_container_width=True,
+        width="stretch",
     )
 
 st.subheader("Classification report")
-st.dataframe(result.classification_report.style.format("{:.3f}"), use_container_width=True)
+st.dataframe(result.classification_report.style.format("{:.3f}"), width="stretch")
 
 lstm_result = st.session_state.get("lstm_result")
 if lstm_result is not None:
     st.subheader("vs. LSTM")
     st.plotly_chart(
         model_comparison_chart({"Random Forest": result.metrics, "LSTM": lstm_result.metrics}),
-        use_container_width=True,
+        width="stretch",
     )
