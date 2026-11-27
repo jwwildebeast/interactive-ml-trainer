@@ -14,6 +14,17 @@ numeric features.
 ![Streamlit](https://img.shields.io/badge/streamlit-1.60-FF4B4B)
 ![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/01_home.png) | ![Explore Data](docs/screenshots/02_explore.png) |
+| Home — column selection, train/test split | Explore Data — automated EDA report |
+| ![Random Forest](docs/screenshots/03_random_forest.png) | ![LSTM](docs/screenshots/04_lstm.png) |
+| Random Forest — live training & results | LSTM — architecture, training curves & results |
+| ![Compare Models](docs/screenshots/05_compare.png) | |
+| Compare Models | |
+
 ## What it does
 
 1. **Home** — upload a CSV (or use the bundled sample dataset), pick the
@@ -79,11 +90,14 @@ src/
   lstm_model.py               # LSTM architecture + training wrapper
   metrics.py                  # Shared evaluation metrics
   plotting.py                  # Plotly chart builders (validated, colorblind-safe palette)
-  palette.py                    # The shared color palette
-  sample_data.py                 # Bundled sample dataset loader
-data/sample_vibration_data.csv   # Sample dataset
-tests/                             # Unit tests for everything in src/
-legacy/                             # Prior version's code and pre-trained model artifacts (not deployed)
+  palette.py                    # Light/dark color palettes
+  theme.py                       # Detects the active Streamlit Light/Dark mode
+  profiling.py                    # Runs the EDA report in a background thread
+  sample_data.py                   # Bundled sample dataset loader
+data/sample_vibration_data.csv     # Sample dataset
+docs/screenshots/                   # Screenshots used in this README
+tests/                                # Unit tests for everything in src/
+legacy/                                # Prior version's code and pre-trained model artifacts (not deployed)
 ```
 
 ## Dataset
