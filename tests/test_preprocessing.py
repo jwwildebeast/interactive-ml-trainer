@@ -49,6 +49,26 @@ def test_prepare_dataset_requires_feature_columns(synthetic_df):
         prepare_dataset(synthetic_df, target_col="status", feature_cols=[])
 
 
+def test_detect_numeric_columns_excludes_all_nan_column():
+    df = pd.DataFrame({
+        "f1": [1.0, 2.0, 3.0],
+        "empty_col": [None, None, None],
+        "status": ["a", "b", "a"],
+    })
+    numeric = detect_numeric_columns(df, exclude=["status"])
+    assert numeric == ["f1"]
+
+
+def test_prepare_dataset_raises_clear_error_when_all_rows_dropped():
+    df = pd.DataFrame({
+        "f1": [1.0, 2.0, 3.0],
+        "empty_col": [None, None, None],
+        "status": ["a", "b", "a"],
+    })
+    with pytest.raises(ValueError, match="empty_col"):
+        prepare_dataset(df, target_col="status", feature_cols=["f1", "empty_col"])
+
+
 def test_prepare_dataset_drops_na_rows():
     df = pd.DataFrame({
         "f1": [1.0, 2.0, None, 4.0],

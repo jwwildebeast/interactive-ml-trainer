@@ -23,8 +23,9 @@ def detect_datetime_columns(df: pd.DataFrame) -> list[str]:
 
 
 def detect_numeric_columns(df: pd.DataFrame, exclude: list[str]) -> list[str]:
+    """Numeric columns, excluding `exclude` and any column that is entirely empty."""
     numeric = df.select_dtypes(include=[np.number]).columns.tolist()
-    return [c for c in numeric if c not in exclude]
+    return [c for c in numeric if c not in exclude and df[c].notna().any()]
 
 
 def guess_target_column(df: pd.DataFrame) -> str | None:
@@ -45,7 +46,17 @@ def clean_and_order_df(
     datetime_col: str | None,
 ) -> pd.DataFrame:
     """Drop NA rows in the columns we use, then sort chronologically if possible."""
-    clean = df[feature_cols + [target_col]].dropna().reset_index(drop=True)
+    used_cols = feature_cols + [target_col]
+    clean = df[used_cols].dropna().reset_index(drop=True)
+    if len(clean) == 0:
+        na_counts = df[used_cols].isna().sum()
+        affected = na_counts[na_counts > 0].sort_values(ascending=False)
+        detail = ", ".join(f"'{col}' ({n} of {len(df)} rows missing)" for col, n in affected.items())
+        raise ValueError(
+            "No rows are left after dropping missing values from the selected "
+            f"columns. Affected columns: {detail or 'none found'}. Deselect any "
+            "column that is empty or mostly empty, or pick different feature columns."
+        )
     if datetime_col and datetime_col in df.columns:
         order = df.loc[clean.index, datetime_col]
         clean = clean.assign(_order=order.values).sort_values("_order").drop(columns="_order")
