@@ -10,6 +10,10 @@ from src.sequences import prepare_sequences
 from src.lstm_model import LSTMConfig, train_lstm
 from src.plotting import confusion_matrix_heatmap, roc_curve_chart, training_curve_chart, model_comparison_chart
 from src.metrics import roc_curves
+from src.palette import get_palette
+from src.theme import is_dark_mode
+
+pal = get_palette(dark=is_dark_mode())
 
 st.title("🧠 LSTM")
 
@@ -103,16 +107,16 @@ for col, (name, value) in zip(metric_cols, result.metrics.items()):
 
 col_left, col_right = st.columns(2)
 with col_left:
-    st.plotly_chart(training_curve_chart(result.history["loss"], result.history["val_loss"], "Loss"), width="stretch")
+    st.plotly_chart(training_curve_chart(result.history["loss"], result.history["val_loss"], "Loss", pal), width="stretch")
 with col_right:
-    st.plotly_chart(training_curve_chart(result.history["accuracy"], result.history["val_accuracy"], "Accuracy"), width="stretch")
+    st.plotly_chart(training_curve_chart(result.history["accuracy"], result.history["val_accuracy"], "Accuracy", pal), width="stretch")
 
 col_left2, col_right2 = st.columns(2)
 with col_left2:
-    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix), width="stretch")
+    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix, pal), width="stretch")
 with col_right2:
     curves = roc_curves(lstm_prepared.y_test, result.y_proba, lstm_prepared.num_classes)
-    st.plotly_chart(roc_curve_chart(curves, lstm_prepared.class_labels), width="stretch")
+    st.plotly_chart(roc_curve_chart(curves, lstm_prepared.class_labels, pal), width="stretch")
 
 st.subheader("Classification report")
 st.dataframe(result.classification_report.style.format("{:.3f}"), width="stretch")
@@ -121,6 +125,6 @@ rf_result = st.session_state.get("rf_result")
 if rf_result is not None:
     st.subheader("vs. Random Forest")
     st.plotly_chart(
-        model_comparison_chart({"Random Forest": rf_result.metrics, "LSTM": result.metrics}),
+        model_comparison_chart({"Random Forest": rf_result.metrics, "LSTM": result.metrics}, pal),
         width="stretch",
     )

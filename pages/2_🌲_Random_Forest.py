@@ -6,6 +6,10 @@ st.set_page_config(page_title="Random Forest", page_icon="🌲", layout="wide")
 
 from src.rf_model import RFConfig, train_random_forest
 from src.plotting import confusion_matrix_heatmap, feature_importance_chart, model_comparison_chart
+from src.palette import get_palette
+from src.theme import is_dark_mode
+
+pal = get_palette(dark=is_dark_mode())
 
 st.title("🌲 Random Forest")
 
@@ -53,10 +57,10 @@ for col, (name, value) in zip(metric_cols, result.metrics.items()):
 
 col_left, col_right = st.columns(2)
 with col_left:
-    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix), width="stretch")
+    st.plotly_chart(confusion_matrix_heatmap(result.confusion_matrix, pal), width="stretch")
 with col_right:
     st.plotly_chart(
-        feature_importance_chart(result.feature_importances, prepared.feature_cols),
+        feature_importance_chart(result.feature_importances, prepared.feature_cols, pal),
         width="stretch",
     )
 
@@ -67,6 +71,6 @@ lstm_result = st.session_state.get("lstm_result")
 if lstm_result is not None:
     st.subheader("vs. LSTM")
     st.plotly_chart(
-        model_comparison_chart({"Random Forest": result.metrics, "LSTM": lstm_result.metrics}),
+        model_comparison_chart({"Random Forest": result.metrics, "LSTM": lstm_result.metrics}, pal),
         width="stretch",
     )

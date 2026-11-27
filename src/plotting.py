@@ -1,24 +1,28 @@
-"""Plotly chart builders shared by every page. All charts use the validated
-palette in src/palette.py: one hue per class (identity), a single blue ramp
-for magnitude, and never a dual-axis combo chart."""
+"""Plotly chart builders shared by every page. Every function takes a
+src.palette.Palette so charts match whichever Light/Dark mode is active
+(see src/theme.py). All charts use the validated palette: one hue per
+class (identity), a single blue ramp for magnitude, and never a
+dual-axis combo chart."""
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from src import palette
-
-_LAYOUT = dict(
-    plot_bgcolor="#ffffff",
-    paper_bgcolor="#ffffff",
-    font=dict(family="system-ui, -apple-system, 'Segoe UI', sans-serif", color=palette.TEXT_PRIMARY),
-    margin=dict(l=40, r=20, t=50, b=40),
-)
+from src.palette import Palette
 
 
-def class_balance_chart(labels: pd.Series, class_labels: list[str]) -> go.Figure:
+def _layout(pal: Palette) -> dict:
+    return dict(
+        plot_bgcolor=pal.surface,
+        paper_bgcolor=pal.surface,
+        font=dict(family="system-ui, -apple-system, 'Segoe UI', sans-serif", color=pal.text_primary),
+        margin=dict(l=40, r=20, t=50, b=40),
+    )
+
+
+def class_balance_chart(labels: pd.Series, class_labels: list[str], pal: Palette) -> go.Figure:
     counts = labels.value_counts().reindex(class_labels).fillna(0)
-    colors = [palette.class_color_map(class_labels)[c] for c in class_labels]
+    colors = [pal.class_color_map(class_labels)[c] for c in class_labels]
     fig = go.Figure(
         go.Bar(
             x=class_labels,
@@ -32,19 +36,19 @@ def class_balance_chart(labels: pd.Series, class_labels: list[str]) -> go.Figure
         yaxis_title="Rows",
         xaxis_tickangle=-30,
         showlegend=False,
-        **_LAYOUT,
+        **_layout(pal),
     )
-    fig.update_yaxes(gridcolor=palette.GRIDLINE, zerolinecolor=palette.BASELINE)
+    fig.update_yaxes(gridcolor=pal.gridline, zerolinecolor=pal.baseline)
     return fig
 
 
-def confusion_matrix_heatmap(cm_df: pd.DataFrame) -> go.Figure:
+def confusion_matrix_heatmap(cm_df: pd.DataFrame, pal: Palette) -> go.Figure:
     fig = go.Figure(
         go.Heatmap(
             z=cm_df.values,
             x=list(cm_df.columns),
             y=list(cm_df.index),
-            colorscale=[[i / (len(palette.SEQUENTIAL_BLUE) - 1), c] for i, c in enumerate(palette.SEQUENTIAL_BLUE)],
+            colorscale=[[i / (len(pal.sequential_blue) - 1), c] for i, c in enumerate(pal.sequential_blue)],
             hovertemplate="True: %{y}<br>Predicted: %{x}<br>Count: %{z}<extra></extra>",
             colorbar=dict(title="Count"),
         )
@@ -54,12 +58,12 @@ def confusion_matrix_heatmap(cm_df: pd.DataFrame) -> go.Figure:
         xaxis_title="Predicted",
         yaxis_title="Actual",
         yaxis_autorange="reversed",
-        **_LAYOUT,
+        **_layout(pal),
     )
     return fig
 
 
-def feature_importance_chart(importances: np.ndarray, feature_names: list[str], top_n: int = 15) -> go.Figure:
+def feature_importance_chart(importances: np.ndarray, feature_names: list[str], pal: Palette, top_n: int = 15) -> go.Figure:
     order = np.argsort(importances)[::-1][:top_n]
     names = [feature_names[i] for i in order][::-1]
     values = importances[order][::-1]
@@ -68,7 +72,7 @@ def feature_importance_chart(importances: np.ndarray, feature_names: list[str], 
             x=values,
             y=names,
             orientation="h",
-            marker_color=palette.SERIES_A,
+            marker_color=pal.series_a,
             hovertemplate="%{y}: %{x:.3f}<extra></extra>",
         )
     )
@@ -76,14 +80,14 @@ def feature_importance_chart(importances: np.ndarray, feature_names: list[str], 
         title="Feature importance",
         xaxis_title="Importance",
         showlegend=False,
-        **_LAYOUT,
+        **_layout(pal),
     )
-    fig.update_xaxes(gridcolor=palette.GRIDLINE, zerolinecolor=palette.BASELINE)
+    fig.update_xaxes(gridcolor=pal.gridline, zerolinecolor=pal.baseline)
     return fig
 
 
-def roc_curve_chart(curves: dict, class_labels: list[str]) -> go.Figure:
-    colors = palette.class_color_map(class_labels)
+def roc_curve_chart(curves: dict, class_labels: list[str], pal: Palette) -> go.Figure:
+    colors = pal.class_color_map(class_labels)
     fig = go.Figure()
     for idx, (fpr, tpr, roc_auc) in curves.items():
         label = class_labels[idx]
@@ -97,7 +101,7 @@ def roc_curve_chart(curves: dict, class_labels: list[str]) -> go.Figure:
     fig.add_trace(
         go.Scatter(
             x=[0, 1], y=[0, 1], mode="lines", name="Chance",
-            line=dict(color=palette.BASELINE, width=1, dash="dash"),
+            line=dict(color=pal.baseline, width=1, dash="dash"),
             hoverinfo="skip",
         )
     )
@@ -106,37 +110,37 @@ def roc_curve_chart(curves: dict, class_labels: list[str]) -> go.Figure:
         xaxis_title="False positive rate",
         yaxis_title="True positive rate",
         legend=dict(font=dict(size=10)),
-        **_LAYOUT,
+        **_layout(pal),
     )
     return fig
 
 
-def training_curve_chart(train_values: list[float], val_values: list[float], metric_name: str) -> go.Figure:
+def training_curve_chart(train_values: list[float], val_values: list[float], metric_name: str, pal: Palette) -> go.Figure:
     epochs = list(range(1, len(train_values) + 1))
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=epochs, y=train_values, mode="lines", name="Train",
-        line=dict(color=palette.SERIES_A, width=2),
+        line=dict(color=pal.series_a, width=2),
     ))
     fig.add_trace(go.Scatter(
         x=epochs, y=val_values, mode="lines", name="Validation",
-        line=dict(color=palette.SERIES_B, width=2),
+        line=dict(color=pal.series_b, width=2),
     ))
     fig.update_layout(
         title=f"{metric_name} over training",
         xaxis_title="Epoch",
         yaxis_title=metric_name,
-        **_LAYOUT,
+        **_layout(pal),
     )
-    fig.update_yaxes(gridcolor=palette.GRIDLINE, zerolinecolor=palette.BASELINE)
+    fig.update_yaxes(gridcolor=pal.gridline, zerolinecolor=pal.baseline)
     return fig
 
 
-def model_comparison_chart(metrics_by_model: dict[str, dict[str, float]]) -> go.Figure:
+def model_comparison_chart(metrics_by_model: dict[str, dict[str, float]], pal: Palette) -> go.Figure:
     """Grouped bar chart: one group per metric, one bar per model."""
     metric_names = list(next(iter(metrics_by_model.values())).keys())
     fig = go.Figure()
-    series_colors = [palette.SERIES_A, palette.SERIES_B]
+    series_colors = [pal.series_a, pal.series_b]
     for color, (model_name, metrics) in zip(series_colors, metrics_by_model.items()):
         fig.add_trace(go.Bar(
             x=metric_names,
@@ -149,7 +153,7 @@ def model_comparison_chart(metrics_by_model: dict[str, dict[str, float]]) -> go.
         title="Model comparison",
         yaxis_title="Score",
         barmode="group",
-        **_LAYOUT,
+        **_layout(pal),
     )
-    fig.update_yaxes(gridcolor=palette.GRIDLINE, zerolinecolor=palette.BASELINE, range=[0, 1])
+    fig.update_yaxes(gridcolor=pal.gridline, zerolinecolor=pal.baseline, range=[0, 1])
     return fig

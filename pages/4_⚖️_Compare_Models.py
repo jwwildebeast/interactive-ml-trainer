@@ -5,6 +5,10 @@ import streamlit as st
 st.set_page_config(page_title="Compare Models", page_icon="⚖️", layout="wide")
 
 from src.plotting import model_comparison_chart
+from src.palette import get_palette
+from src.theme import is_dark_mode
+
+pal = get_palette(dark=is_dark_mode())
 
 st.title("⚖️ Compare Models")
 
@@ -16,7 +20,7 @@ if rf_result is None or lstm_result is None:
     st.stop()
 
 st.plotly_chart(
-    model_comparison_chart({"Random Forest": rf_result.metrics, "LSTM": lstm_result.metrics}),
+    model_comparison_chart({"Random Forest": rf_result.metrics, "LSTM": lstm_result.metrics}, pal),
     width="stretch",
 )
 

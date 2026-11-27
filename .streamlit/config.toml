@@ -1,8 +1,9 @@
 [theme]
+# Only the accent color is set here, deliberately. Setting backgroundColor /
+# textColor / secondaryBackgroundColor locks the app to one fixed palette and
+# removes the built-in Light/Dark/"Use system setting" toggle from the
+# hamburger menu's Settings. Leaving them unset keeps that toggle available.
 primaryColor = "#257de0"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f9f9f9"
-textColor = "#191919"
 font = "sans serif"
 
 [server]

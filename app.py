@@ -14,6 +14,10 @@ from src.preprocessing import (
 )
 from src.sample_data import load_sample_data, SAMPLE_DESCRIPTION
 from src.plotting import class_balance_chart
+from src.palette import get_palette
+from src.theme import is_dark_mode
+
+pal = get_palette(dark=is_dark_mode())
 
 st.title("📈 ML Fault Classifier")
 st.markdown(
@@ -94,7 +98,7 @@ num_classes = df[target_col].nunique() if target_col else 0
 st.caption(f"Target **{target_col}** has **{num_classes}** unique classes.")
 if num_classes >= 2:
     st.plotly_chart(
-        class_balance_chart(df[target_col], sorted(df[target_col].dropna().unique(), key=str)),
+        class_balance_chart(df[target_col], sorted(df[target_col].dropna().unique(), key=str), pal),
         width="stretch",
     )
 
