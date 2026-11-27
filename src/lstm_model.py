@@ -39,7 +39,7 @@ class LSTMResult:
 
 
 def build_lstm(num_timesteps: int, num_features: int, num_classes: int, config: LSTMConfig) -> keras.Model:
-    model = keras.Sequential(name="lstm_fault_classifier")
+    model = keras.Sequential(name="lstm_classifier")
     model.add(layers.Input(shape=(num_timesteps, num_features)))
 
     for i, units in enumerate(config.layer_units):

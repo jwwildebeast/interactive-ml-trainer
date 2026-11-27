@@ -1,17 +1,18 @@
-# ML Fault Classifier
+# Interactive ML Trainer
 
 An interactive Streamlit app that trains a **Random Forest** and an **LSTM**
 live, in the browser, on whatever labeled tabular dataset you upload — no
-pre-trained models. Built around a vibration-sensor fault-diagnosis dataset
-(rotating-machinery sensor readings labeled with 10 induced fault conditions),
-but works on any CSV with a target column and numeric features.
+pre-trained models. It ships with a vibration-sensor fault-diagnosis sample
+dataset (rotating-machinery sensor readings labeled with 10 induced fault
+conditions) to try it out, but works on any CSV with a target column and
+numeric features.
 
 **[Live demo →](#)** _(add your Streamlit Community Cloud URL here once deployed)_
 **[GitHub repo →](https://github.com/jwwildebeast/interactive-ml-trainer)**
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
-![Streamlit](https://img.shields.io/badge/streamlit-1.32-FF4B4B)
-![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen)
+![Streamlit](https://img.shields.io/badge/streamlit-1.60-FF4B4B)
+![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
 
 ## What it does
 

@@ -1,10 +1,8 @@
-[theme]
-# Only the accent color is set here, deliberately. Setting backgroundColor /
-# textColor / secondaryBackgroundColor locks the app to one fixed palette and
-# removes the built-in Light/Dark/"Use system setting" toggle from the
-# hamburger menu's Settings. Leaving them unset keeps that toggle available.
-primaryColor = "#257de0"
-font = "sans serif"
+# No [theme] section here, deliberately: setting ANY value under [theme]
+# (even just primaryColor) replaces Streamlit's built-in Light/Dark/"Use
+# system setting" picker in the hamburger menu with a single fixed custom
+# theme. Leaving this section out entirely keeps that picker available.
+# Chart colors still follow the active mode via src/theme.py + src/palette.py.
 
 [server]
 maxUploadSize = 200

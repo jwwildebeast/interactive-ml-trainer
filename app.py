@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-st.set_page_config(page_title="ML Fault Classifier", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Interactive ML Trainer", page_icon="📈", layout="wide")
 
 import pandas as pd
 
@@ -19,9 +19,9 @@ from src.theme import is_dark_mode
 
 pal = get_palette(dark=is_dark_mode())
 
-st.title("📈 ML Fault Classifier")
+st.title("📈 Interactive ML Trainer")
 st.markdown(
-    "Upload a labeled sensor/tabular dataset and train a **Random Forest** and an "
+    "Upload any labeled, tabular dataset and train a **Random Forest** and an "
     "**LSTM** on it from scratch, right in the browser — no pre-trained models. "
     "Tune each model's hyperparameters, inspect the results, and compare the two."
 )

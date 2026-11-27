@@ -25,7 +25,7 @@ if df is None or column_choices is None:
 
 st.markdown(
     "The LSTM reads short **sequences** of consecutive rows (sorted chronologically) "
-    "rather than one row at a time, so it can learn how a fault develops over time. "
+    "rather than one row at a time, so it can learn how a condition develops over time. "
     "Sequences never cross from one labeled run into another."
 )
 
